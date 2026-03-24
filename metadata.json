@@ -1,0 +1,7 @@
+{
+  "name": "Life OS",
+  "description": "A production-ready EdTech platform for AIAPGET Ayurveda aspirants, featuring PYQ-driven MCQs, revision cycles, error notebooks, and AI-powered explanations.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
