@@ -8,7 +8,8 @@ export enum View {
   ERROR_NOTEBOOK = 'ERROR_NOTEBOOK',
   REVISION = 'REVISION',
   MOCK_TESTS = 'MOCK_TESTS',
-  AI_INSIGHTS = 'AI_INSIGHTS'
+  AI_INSIGHTS = 'AI_INSIGHTS',
+  AI_CHAT = 'AI_CHAT'
 }
 
 export interface Chapter {

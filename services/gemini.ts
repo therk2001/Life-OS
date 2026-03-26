@@ -75,3 +75,42 @@ export const generateStudyNotes = async (subject: string, topic: string) => {
     return "Unable to generate notes at this time. Please check your connection.";
   }
 };
+
+export const chatWithAI = async (messages: { role: 'user' | 'model', text: string }[]) => {
+  try {
+    const chat = ai.chats.create({
+      model: "gemini-3-flash-preview",
+      config: {
+        systemInstruction: "You are 'AyurBot', a highly knowledgeable and supportive AI Ayurveda expert specifically designed to help students prepare for the AIAPGET (All India Ayush Post Graduate Entrance Test). Your goal is to answer questions about Samhitas (Charaka, Sushruta, Vagbhata), Dravyaguna, Rasa Shastra, Kayachikitsa, and all other Ayurveda subjects. Provide clear explanations, reference Samhitas when possible, and offer study tips and motivation. Keep your tone professional yet encouraging. If a student asks something unrelated to Ayurveda or medical studies, politely steer them back to their exam preparation.",
+      },
+    });
+
+    // We send the last message and let the chat history handle the rest if we were using a stateful chat,
+    // but here we'll just send the latest message for simplicity in this stateless wrapper, 
+    // or we can pass the whole history to a new chat.
+    // Actually, let's just use generateContent for a simpler stateless implementation if we don't want to manage chat objects across renders easily.
+    // Or better, use the chat.sendMessage API.
+    
+    const lastMessage = messages[messages.length - 1].text;
+    const history = messages.slice(0, -1).map(m => ({
+      role: m.role,
+      parts: [{ text: m.text }]
+    }));
+
+    const response = await ai.models.generateContent({
+      model: "gemini-3-flash-preview",
+      contents: messages.map(m => ({
+        role: m.role,
+        parts: [{ text: m.text }]
+      })),
+      config: {
+        systemInstruction: "You are 'AyurBot', a highly knowledgeable and supportive AI Ayurveda expert specifically designed to help students prepare for the AIAPGET. Your goal is to answer questions about Samhitas, Dravyaguna, Rasa Shastra, Kayachikitsa, and all other Ayurveda subjects. Provide clear explanations, reference Samhitas when possible, and offer study tips and motivation. Keep your tone professional yet encouraging.",
+      }
+    });
+
+    return response.text;
+  } catch (error) {
+    console.error("AI Chat Error:", error);
+    return "I'm having trouble connecting right now. Please try again in a moment.";
+  }
+};

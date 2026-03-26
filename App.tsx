@@ -14,7 +14,9 @@ import QuizEngine from './components/QuizEngine';
 import ErrorNotebook from './components/ErrorNotebook';
 import RevisionSystem from './components/RevisionSystem';
 import NotesSystem from './components/NotesSystem';
+import AIChatBot from './components/AIChatBot';
 import ProfileModal from './components/ProfileModal';
+import { Bot } from 'lucide-react';
 
 const App: React.FC = () => {
   const navigate = useNavigate();
@@ -169,7 +171,7 @@ const App: React.FC = () => {
       {/* Main Content */}
       <main className="flex-1 overflow-y-auto pb-32 scroll-smooth bg-gray-50/50">
         <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
+          <Routes location={location}>
             <Route path="/" element={
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className="h-full">
                 <Dashboard 
@@ -182,6 +184,7 @@ const App: React.FC = () => {
                       [View.NOTES]: '/notes',
                       [View.ERROR_NOTEBOOK]: '/mistakes',
                       [View.REVISION]: '/revise',
+                      [View.AI_CHAT]: '/chat',
                       [View.MOCK_TESTS]: '/',
                       [View.AI_INSIGHTS]: '/'
                     };
@@ -218,6 +221,11 @@ const App: React.FC = () => {
                 <NotesSystem subjects={SUBJECTS} />
               </motion.div>
             } />
+            <Route path="/chat" element={
+              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className="h-full">
+                <AIChatBot />
+              </motion.div>
+            } />
             <Route path="/mistakes" element={
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className="h-full">
                 <ErrorNotebook 
@@ -244,8 +252,8 @@ const App: React.FC = () => {
       {!isQuizView && (
         <nav className="fixed bottom-6 left-6 right-6 max-w-[calc(28rem-3rem)] mx-auto bg-white/90 backdrop-blur-xl border border-white/60 flex justify-around py-4 z-50 rounded-3xl shadow-2xl shadow-gray-200/80 ring-1 ring-black/5">
           <NavButton active={location.pathname === '/'} icon={<Home size={22} />} label="Home" onClick={() => navigate('/')} />
-          <NavButton active={location.pathname === '/notes'} icon={<FileText size={22} />} label="Notes" onClick={() => navigate('/notes')} />
           <NavButton active={location.pathname === '/subjects'} icon={<BookOpen size={22} />} label="MCQ" onClick={() => navigate('/subjects')} />
+          <NavButton active={location.pathname === '/chat'} icon={<Bot size={22} />} label="Chat" onClick={() => navigate('/chat')} />
           <NavButton active={location.pathname === '/mistakes'} icon={<BookX size={22} />} label="Mistakes" onClick={() => navigate('/mistakes')} />
           <NavButton active={location.pathname === '/revise'} icon={<RefreshCw size={22} />} label="Revise" onClick={() => navigate('/revise')} />
         </nav>
